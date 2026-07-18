@@ -10,29 +10,25 @@ const queryClient = new QueryClient();
 
 function MissionControl() {
   return (
-    <div className="dark min-h-[100dvh] w-full bg-background text-foreground p-4 md:p-6 lg:p-8 font-sans">
-      <div className="mx-auto max-w-7xl h-[calc(100dvh-2rem)] md:h-[calc(100dvh-3rem)] lg:h-[calc(100dvh-4rem)] flex flex-col md:grid md:grid-cols-2 gap-4 md:gap-6">
-        
-        {/* Left Column */}
-        <div className="flex flex-col gap-4 md:gap-6 h-full">
-          <div className="h-[40%] min-h-[250px]">
-            <TimeWidget />
-          </div>
-          <div className="flex-1 min-h-[300px]">
-            <TasksWidget />
-          </div>
-        </div>
+    <div className="min-h-screen bg-gray-50 font-sans">
+      {/* Page header */}
+      <div className="px-8 pt-8 pb-4">
+        <h1 className="text-2xl font-bold text-gray-900">Mission control</h1>
+        <p className="text-sm text-gray-500 mt-0.5">Your widgets, in one place.</p>
+      </div>
 
-        {/* Right Column */}
-        <div className="flex flex-col gap-4 md:gap-6 h-full">
-          <div className="h-[50%] min-h-[300px]">
-            <CalendarWidget />
-          </div>
-          <div className="flex-1 min-h-[300px]">
-            <ContentTrackingWidget />
-          </div>
+      {/* Two-column grid */}
+      <div className="px-8 pb-8 grid grid-cols-[420px_1fr] gap-5 h-[calc(100vh-100px)]">
+        {/* Left column */}
+        <div className="flex flex-col gap-5 h-full">
+          <TimeWidget />
+          <TasksWidget />
         </div>
-
+        {/* Right column */}
+        <div className="flex flex-col gap-5 h-full min-w-0">
+          <CalendarWidget />
+          <ContentTrackingWidget />
+        </div>
       </div>
     </div>
   );
