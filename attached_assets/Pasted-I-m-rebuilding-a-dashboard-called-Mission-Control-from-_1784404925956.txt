@@ -1,0 +1,65 @@
+I'm rebuilding a dashboard called "Mission Control" from scratch as part of a
+platform comparison (Kylon vs. Claude Code vs. Replit). I need you to work with
+me incrementally, not build everything at once.
+
+## Stack — fixed, do not deviate
+React + Vite + TypeScript + Tailwind. Single page app. No Next.js, no backend
+framework beyond a minimal Express/Vite proxy if OAuth requires it. I'm holding
+the stack constant across platforms so the comparison is controlled.
+
+## What we're building
+A single-page dashboard, two columns. Left column: Time widget on top, Tasks
+widget below. Right column: Calendar widget on top, Content Tracking widget below.
+
+Widget 1 — TIME
+Large digital clock, 24h format, with full date underneath ("Saturday, July 18,
+2026"). Header label "TIME" with a 24h/12h toggle.
+
+Widget 2 — TASKS
+Header "TASKS" with a count badge and a + button. List of tasks; each has a
+checkbox, title, description, optional due date, and a status pill ("Todo").
+Full CRUD — create, edit inline, toggle complete, delete. Persist to
+localStorage for now.
+
+Widget 3 — CALENDAR
+Week/Month toggle, prev/today/next navigation, date range header
+("Jul 13 – 19, 2026"), and an event count summary. Week view is an hourly grid
+with events positioned by time. Pulls real events from Google Calendar via
+OAuth. This is the hard one — we'll do the auth flow deliberately.
+
+Widget 4 — CONTENT TRACKING
+Two tabs: "Watchlist" and "KOL". Watchlist shows a feed of posts from a specific
+X account. KOL shows posts from a configured list of accounts. Each post renders
+avatar, display name, verified badge, handle, relative timestamp, body text with
+linkified URLs, and media thumbnails.
+
+## Build order — one widget at a time
+1. Time  2. Tasks  3. Calendar  4. Content Tracking
+
+Ascending dependency complexity. Do NOT start the next widget until I confirm
+the current one works. After each widget, stop and tell me it's ready to review.
+
+## Rules I need you to follow
+- Commit to git after each completed widget, with a clear message. Init the repo
+  first if it doesn't exist.
+- Before writing code for a widget, tell me in 2-3 sentences what approach
+  you're taking and what external dependencies it needs. I want to hear the plan
+  before the diff.
+- For Calendar and Content Tracking, walk me through the auth setup as explicit
+  steps I perform (GCP console, credentials, redirect URIs, env vars). Don't
+  hand-wave it. I'm timing this part.
+- Never put secrets in source. Use .env with a .env.example committed.
+- If an API is gated or paid and I may not have access, say so BEFORE building
+  against it, and propose a fixture-based fallback behind a USE_MOCK flag with
+  the real client code intact.
+- If you're unsure about a requirement, make a judgment call, build it, and
+  state the assumption. Don't stall on clarification.
+
+## Instrumentation — important
+I'm profiling this build. At the end of each widget, give me a one-line summary:
+what primitive/capability of yours did the actual work (filesystem, shell, MCP,
+subagent, web search, etc.), and where you needed me to intervene manually.
+
+## First step
+Scaffold the project, set up git, build ONLY the Time widget and the two-column
+layout shell with placeholder cards for the other three. Then stop.
