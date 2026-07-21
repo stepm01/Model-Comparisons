@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run build)",
+      "Bash(git add -A)",
+      "Bash(git commit:*)"
+    ]
+  }
+}
